@@ -1,0 +1,218 @@
+:root {
+  --card-bg: #0f1724;
+  --muted: #98a0ad;
+  /* stronger accent for buttons and arrows */
+  --accent: #ff4d3a;
+  /* vivid coral */
+}
+
+.portfolio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 3rem 1.25rem;
+  min-height: 60vh;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.02));
+}
+
+/* heading */
+.portfolio>span {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.portfolio-slider {
+  width: 100%;
+  padding: 1rem 0 3rem;
+}
+
+.portfolio .swiper {
+  overflow: visible !important;
+}
+
+.portfolio-slider .swiper-slide {
+  width: 20rem;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.project-card {
+  width: 100%;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.project-media {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.02));
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.35);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.project-media img {
+  display: block;
+  width: 100%;
+  height: 260px;
+  /* increased for better visual balance */
+  object-fit: cover;
+  transform-origin: center;
+  transition: transform 0.35s ease;
+}
+
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0) 40%, rgba(5, 6, 10, 0.6) 100%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.project-badges {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.project-badges span {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.project-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-title {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.project-btn {
+  background: var(--btn-color, var(--accent));
+  /* per-card color with fallback */
+  border: none;
+  color: white;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.12s ease;
+}
+
+.project-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  filter: brightness(0.95);
+}
+
+.portfolio-slider .swiper-slide:hover .project-media {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.45);
+}
+
+.portfolio-slider .swiper-slide:hover .project-overlay {
+  opacity: 1;
+}
+
+/* small title under card for keyboard users / fallback */
+.project-card .fallback-title {
+  display: none;
+  margin-top: 0.6rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* navigation arrows removed (use slide drag / touch) */
+.portfolio .swiper-button-next,
+.portfolio .swiper-button-prev {
+  display: none;
+}
+
+/* responsive tweaks */
+@media (max-width: 920px) {
+
+  .portfolio-slider .swiper-slide img,
+  .project-media img {
+    height: 220px;
+  }
+
+  .portfolio .swiper-button-next,
+  .portfolio .swiper-button-prev {
+    width: 48px;
+    height: 48px;
+  }
+
+  .portfolio .swiper-button-next::after,
+  .portfolio .swiper-button-prev::after {
+    font-size: 18px
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio {
+    padding: 2rem 0.5rem;
+  }
+
+  .portfolio-slider .swiper-slide img,
+  .project-media img {
+    height: 180px;
+  }
+
+  .project-badges span {
+    font-size: 11px;
+  }
+
+  .project-info {
+    gap: 8px;
+  }
+
+  .portfolio .swiper-button-next,
+  .portfolio .swiper-button-prev {
+    width: 44px;
+    height: 44px
+  }
+}
+
+@media (max-width: 420px) {
+  .portfolio-slider .swiper-slide {
+    width: 14.5rem;
+  }
+
+  .project-media img {
+    height: 140px;
+  }
+
+  .project-btn {
+    padding: 6px 8px;
+    font-size: 0.78rem;
+  }
+
+  .portfolio .swiper-button-next,
+  .portfolio .swiper-button-prev {
+    display: none;
+  }
+
+  /* hide arrows on very small screens to save space */
+}
