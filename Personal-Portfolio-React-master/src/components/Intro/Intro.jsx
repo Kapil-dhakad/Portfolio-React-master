@@ -2,7 +2,7 @@ import React, { useContext } from "react";
 import "./Intro.css";
 import Vector1 from "../../img/Vector1.png";
 import Vector2 from "../../img/Vector2.png";
-import boy from "../../img/kapil_photo.png";
+import boy from "../../img/kapil.jpg";
 import glassesimoji from "../../img/glassesimoji.png";
 import thumbup from "../../img/thumbup.png";
 import crown from "../../img/crown.png";
@@ -40,7 +40,7 @@ const Intro = () => {
         {/* social icons */}
         <div className="i-icons">
           <a href="https://github.com/Kapil-dhakad" target="_blank" rel="noopener noreferrer">
-            <img src={Github} alt="Github"  />
+            <img src={Github} alt="Github" />
           </a>
           <a href="https://www.linkedin.com/in/kapil-choudhary-b761ab328/" target="_blank" rel="noopener noreferrer">
             <img src={LinkedIn} alt="LinkedIn" />
@@ -55,7 +55,7 @@ const Intro = () => {
         <img src={Vector1} alt="" />
         <img src={Vector2} alt="" />
         <img
-          className="w-full  max-w-sm rounded-2xl object-cover shadow-lg"
+          className="kapil-img"
           src={boy}
           alt="Kapil"
         />
